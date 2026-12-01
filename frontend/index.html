@@ -1073,23 +1073,10 @@
             }
             map = new maplibregl.Map({
                 container: 'map',
-                style: {
-                    version: 8,
-                    sources: {
-                        carto: {
-                            type: 'raster',
-                            tiles: [
-                                'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-                                'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-                                'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-                                'https://d.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
-                            ],
-                            tileSize: 256,
-                            attribution: '© OpenStreetMap contributors © CARTO'
-                        }
-                    },
-                    layers: [{ id: 'carto', type: 'raster', source: 'carto' }]
-                },
+                // OpenFreeMap: free vector tiles with no API key and no usage
+                // limits. "dark" is a fork of the Dark Matter style the old
+                // CARTO raster tiles used (CARTO now requires an API key).
+                style: 'https://tiles.openfreemap.org/styles/dark',
                 center: myPos ? [myPos.lng, myPos.lat] : [73.8567, 18.5204], // fallback: Pune
                 zoom: myPos ? 15 : 11,
                 attributionControl: { compact: true }
